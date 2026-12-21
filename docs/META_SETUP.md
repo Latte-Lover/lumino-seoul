@@ -56,12 +56,19 @@ curl -s "https://graph.facebook.com/v21.0/YOUR_PAGE_ID?fields=instagram_business
 
 ## 4단계. 로컬 `.env` 설정 및 안전 검증 (1분)
 
-저장소 루트에서 `.env.example`을 `.env`로 복사해 값을 채웁니다. (`.env`는 `.gitignore`에 포함되어 있어 절대 Git에 커밋되지 않습니다!)
+가장 권장하는 위치는 Git 저장소 바깥의 **`~/.config/lumino-seoul/.env`**입니다. 이 위치에 저장해 두면 모든 Orca 워크트리와 정기 자동화 스케줄 실행에서 Git 폴더를 건드리지 않고도 동일한 인증 정보를 자동으로 불러옵니다.
 
 ```bash
-cp .env.example .env
-# .env 파일에 IG_USER_ID, IG_ACCESS_TOKEN 입력
+mkdir -p ~/.config/lumino-seoul
+cp .env.example ~/.config/lumino-seoul/.env
+chmod 600 ~/.config/lumino-seoul/.env
+# ~/.config/lumino-seoul/.env 파일에 IG_USER_ID, IG_ACCESS_TOKEN 입력
 ```
+
+> 참고: `--env-file` 옵션을 별도로 지정하지 않으면 `scripts/ig_publish.py`는 다음 순서로 첫 번째 존재하는 파일을 자동 탐색합니다 (이미 설정된 환경 변수는 절대 덮어쓰지 않습니다):
+> 1. 저장소 루트 `.env` (`REPO_ROOT/.env`, `.gitignore`로 커밋 차단됨)
+> 2. `~/.config/lumino-seoul/.env` **(권장 기본 경로)**
+> 3. `~/orca/projects/lumino-seoul/.env`
 
 토큰 정상 여부 및 드라이런 검증:
 

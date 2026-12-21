@@ -30,12 +30,36 @@ DEFAULT_LOG_PATH = REPO_ROOT / "content" / "published_log.json"
 DEFAULT_ENV_PATH = REPO_ROOT / ".env"
 
 
-def load_dotenv_file(env_path: Path = DEFAULT_ENV_PATH) -> Dict[str, str]:
-    """Safely parse KEY=VALUE pairs from a local .env file without overriding os.environ."""
+def default_env_search_paths() -> List[Path]:
+    """Return ordered fallback .env locations across repo, XDG config, and main Orca checkout."""
+    home = Path.home()
+    return [
+        REPO_ROOT / ".env",
+        home / ".config" / "lumino-seoul" / ".env",
+        home / "orca" / "projects" / "lumino-seoul" / ".env",
+    ]
+
+
+def load_dotenv_file(
+    env_path: Optional[Path] = None,
+    search_paths: Optional[Sequence[Path]] = None,
+) -> Dict[str, str]:
+    """Safely parse KEY=VALUE pairs from a local .env file without overriding os.environ.
+
+    When `env_path` is None, checks `search_paths` (defaulting to
+    `default_env_search_paths()`) in order and loads from the first existing file.
+    """
     loaded: Dict[str, str] = {}
-    if not env_path.is_file():
+    candidates = [env_path] if env_path is not None else list(search_paths or default_env_search_paths())
+    target: Optional[Path] = None
+    for candidate in candidates:
+        if candidate is not None and Path(candidate).is_file():
+            target = Path(candidate)
+            break
+    if target is None:
         return loaded
-    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+
+    for raw_line in target.read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
@@ -449,7 +473,12 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument("--check-remote", action="store_true", help="During --dry-run, also HTTP HEAD public asset URLs.")
     parser.add_argument("--queue", type=Path, default=DEFAULT_QUEUE_PATH)
     parser.add_argument("--log", type=Path, default=DEFAULT_LOG_PATH)
-    parser.add_argument("--env-file", type=Path, default=DEFAULT_ENV_PATH)
+    parser.add_argument(
+        "--env-file",
+        type=Path,
+        default=None,
+        help="Optional explicit .env path. When omitted, checks repo .env, ~/.config/lumino-seoul/.env, then ~/orca/projects/lumino-seoul/.env.",
+    )
     return parser.parse_args(argv)
 
 

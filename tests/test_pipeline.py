@@ -4,12 +4,14 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
@@ -116,6 +118,54 @@ class TestQueueAndPublisher(unittest.TestCase):
             self.assertEqual(payload["mode"], "dry-run")
             self.assertEqual(payload["post_id"], post_id)
             self.assertGreaterEqual(len(payload["graph_api_calls"]), 3)
+
+    def test_dotenv_fallback_resolution_order_and_no_override(self) -> None:
+        default_paths = ig_publish.default_env_search_paths()
+        self.assertEqual(
+            default_paths,
+            [
+                ig_publish.REPO_ROOT / ".env",
+                Path.home() / ".config" / "lumino-seoul" / ".env",
+                Path.home() / "orca" / "projects" / "lumino-seoul" / ".env",
+            ],
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            p_repo = tmp_path / "repo" / ".env"
+            p_xdg = tmp_path / "config" / "lumino-seoul" / ".env"
+            p_orca = tmp_path / "orca" / "projects" / "lumino-seoul" / ".env"
+            p_xdg.parent.mkdir(parents=True)
+            p_orca.parent.mkdir(parents=True)
+
+            p_xdg.write_text("IG_USER_ID=from_xdg\nIG_ACCESS_TOKEN=tok_xdg\n", encoding="utf-8")
+            p_orca.write_text("IG_USER_ID=from_orca\nIG_ACCESS_TOKEN=tok_orca\n", encoding="utf-8")
+
+            # Repo .env missing -> loads first existing fallback (~/.config/lumino-seoul/.env),
+            # never overriding an already-set environment variable.
+            with mock.patch.dict(os.environ, {"IG_USER_ID": "preset_env"}, clear=True):
+                loaded = ig_publish.load_dotenv_file(search_paths=[p_repo, p_xdg, p_orca])
+                self.assertEqual(os.environ["IG_USER_ID"], "preset_env")
+                self.assertEqual(os.environ["IG_ACCESS_TOKEN"], "tok_xdg")
+                self.assertEqual(loaded, {"IG_ACCESS_TOKEN": "tok_xdg"})
+
+            # When repo .env also exists, it takes priority over fallback paths
+            p_repo.parent.mkdir(parents=True)
+            p_repo.write_text("IG_USER_ID=from_repo\nIG_ACCESS_TOKEN=tok_repo\n", encoding="utf-8")
+            with mock.patch.dict(os.environ, {}, clear=True):
+                loaded = ig_publish.load_dotenv_file(search_paths=[p_repo, p_xdg, p_orca])
+                self.assertEqual(os.environ["IG_USER_ID"], "from_repo")
+                self.assertEqual(os.environ["IG_ACCESS_TOKEN"], "tok_repo")
+                self.assertEqual(loaded, {"IG_USER_ID": "from_repo", "IG_ACCESS_TOKEN": "tok_repo"})
+
+            # When both repo and xdg are missing, falls back to the 3rd path (orca main checkout)
+            p_repo.unlink()
+            p_xdg.unlink()
+            with mock.patch.dict(os.environ, {}, clear=True):
+                loaded = ig_publish.load_dotenv_file(search_paths=[p_repo, p_xdg, p_orca])
+                self.assertEqual(os.environ["IG_USER_ID"], "from_orca")
+                self.assertEqual(os.environ["IG_ACCESS_TOKEN"], "tok_orca")
+                self.assertEqual(loaded, {"IG_USER_ID": "from_orca", "IG_ACCESS_TOKEN": "tok_orca"})
 
 
 class TestCropMathAndReelRenderer(unittest.TestCase):
