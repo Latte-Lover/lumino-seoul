@@ -3,26 +3,6 @@
   "booking_url": "https://www.airbnb.com/sv/lumino-seoul",
   "posts": [
     {
-      "id": "post_01_seoul_alleys_reel",
-      "title": "Hidden Seoul Alleys — Cinematic Reel",
-      "theme": "Hidden Alleys",
-      "type": "reel",
-      "video_url": "https://latte-lover.github.io/lumino-seoul/assets/reels/seoul_alleys_sample.mp4",
-      "cover_url": "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01701.jpg",
-      "share_to_feed": true,
-      "caption": "Two streets away from the tourist crowds, Seoul turns quiet, warm, and cinematic.\n\nPhotographed on digital and hand-graded in custom film tones—with relaxed, fluent English direction every step of the way. 2–5 sneak-peek edits delivered within 24 hours.\n\nFlat-rate per group from ₩89,000 (Mini 30m) to ₩329,000 (Editorial 120m).\nBook your Seoul date on Airbnb: https://www.airbnb.com/sv/lumino-seoul\n\n#SeoulPhotographer #SeoulPortrait #SeoulSnap #VisitSeoul #FilmTones #SeoulTravel #LuminoSeoul"
-    },
-    {
-      "id": "post_02_winter_cafe_reel",
-      "title": "Winter Seoul Alley & Vintage Cafe Mix — Rhythm Reel",
-      "theme": "Winter Seoul & Cozy Cafe Mix",
-      "type": "reel",
-      "video_url": "https://latte-lover.github.io/lumino-seoul/assets/reels/winter_cafe_sample.mp4",
-      "cover_url": "https://latte-lover.github.io/lumino-seoul/assets/photos/juyi_DSC02460.jpg",
-      "share_to_feed": true,
-      "caption": "Cold Seoul wind outside, warm window light inside.\n\nOur 90-minute Signature Alley & Cafe Mix (₩229,000 flat rate per group) pairs brisk hidden-alley walks with cozy vintage cafes and tea rooms—so winter portraits feel effortless, not freezing.\n\nDigital film-toned grading + 2–5 sneak peeks within 24 hours.\nReserve on Airbnb: https://www.airbnb.com/sv/lumino-seoul\n\n#WinterInSeoul #SeoulCafe #SeoulPhotoshoot #SeoulPhotographer #KoreaTravel #LuminoSeoul"
-    },
-    {
       "id": "post_03_hidden_alleys_carousel",
       "title": "Hidden Red-Brick Alleys Beyond Tourist Crowds",
       "theme": "Hidden Alleys",

@@ -62,6 +62,9 @@ class TestQueueAndPublisher(unittest.TestCase):
             for asset in assets:
                 for forbidden in EXCLUDED_SUBSTRINGS:
                     self.assertNotIn(forbidden, asset["url"])
+        self.assertNotIn("post_01_seoul_alleys_reel", seen_ids)
+        self.assertNotIn("post_02_winter_cafe_reel", seen_ids)
+        self.assertFalse(any(p.get("type") == "reel" for p in queue), "No unapproved reels should remain in queue")
 
     def test_queue_selection_and_deduplication(self) -> None:
         sample_queue = [
@@ -85,8 +88,15 @@ class TestQueueAndPublisher(unittest.TestCase):
 
     def test_dry_run_carousel_and_reel_payloads(self) -> None:
         queue = ig_publish.load_queue()
-        reel_post = next(p for p in queue if p["type"] == "reel")
         carousel_post = next(p for p in queue if p["type"] == "carousel")
+        reel_post = {
+            "id": "synthetic_reel_fixture",
+            "type": "reel",
+            "video_url": "https://latte-lover.github.io/lumino-seoul/assets/reels/example.mp4",
+            "cover_url": "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01701.jpg",
+            "share_to_feed": True,
+            "caption": "Fixture reel caption — https://www.airbnb.com/sv/lumino-seoul",
+        }
 
         reel_plan = ig_publish.build_publish_plan(reel_post, ig_user_id="17841400000000000")
         self.assertEqual(reel_plan[0]["step"], "create_reel_container")
@@ -107,7 +117,20 @@ class TestQueueAndPublisher(unittest.TestCase):
         self.assertEqual(car_plan[-1]["step"], "publish_media")
 
     def test_cli_dry_run_execution(self) -> None:
-        for post_id in ("post_01_seoul_alleys_reel", "post_03_hidden_alleys_carousel"):
+        # Default --dry-run picks the next pending post (first carousel in queue)
+        default_proc = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "scripts" / "ig_publish.py"), "--dry-run"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        default_payload = json.loads(default_proc.stdout)
+        self.assertEqual(default_payload["mode"], "dry-run")
+        self.assertEqual(default_payload["post_id"], "post_03_hidden_alleys_carousel")
+        self.assertEqual(default_payload["type"], "carousel")
+        self.assertGreaterEqual(len(default_payload["graph_api_calls"]), 5)
+
+        for post_id in ("post_03_hidden_alleys_carousel", "post_06_cny2027_seongsu_citywalk"):
             proc = subprocess.run(
                 [sys.executable, str(REPO_ROOT / "scripts" / "ig_publish.py"), "--dry-run", "--post-id", post_id],
                 capture_output=True,
@@ -212,30 +235,7 @@ class TestCropMathAndReelRenderer(unittest.TestCase):
                 self.assertGreater(r, 150)
                 self.assertLess(g, 80)
 
-    def test_sample_reels_meet_instagram_specs(self) -> None:
-        samples = [
-            REPO_ROOT / "assets" / "reels" / "seoul_alleys_sample.mp4",
-            REPO_ROOT / "assets" / "reels" / "winter_cafe_sample.mp4",
-        ]
-        for mp4 in samples:
-            self.assertTrue(mp4.is_file(), f"Missing sample reel: {mp4}")
-            self.assertLess(mp4.stat().st_size, 4 * 1024 * 1024, f"Reel exceeds 4MB: {mp4}")
-            info = ffprobe_json(mp4)
-            v_streams = [s for s in info["streams"] if s["codec_type"] == "video"]
-            a_streams = [s for s in info["streams"] if s["codec_type"] == "audio"]
-            self.assertEqual(len(v_streams), 1)
-            self.assertEqual(len(a_streams), 1)
-            v = v_streams[0]
-            self.assertEqual(v["codec_name"], "h264")
-            self.assertEqual((v["width"], v["height"]), (1080, 1920))
-            self.assertEqual(v["pix_fmt"], "yuv420p")
-            self.assertEqual(v["r_frame_rate"], "30/1")
-            self.assertEqual(a_streams[0]["codec_name"], "aac")
-            duration = float(info["format"]["duration"])
-            self.assertGreaterEqual(duration, 6.5)
-            self.assertLessEqual(duration, 15.0)
-
-    def test_drop_dir_rhythm_smoke(self) -> None:
+    def test_drop_dir_rhythm_smoke_meets_instagram_specs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             drop = Path(tmp) / "batch"
             drop.mkdir()
@@ -257,9 +257,22 @@ class TestCropMathAndReelRenderer(unittest.TestCase):
                 capture_output=True,
                 text=True,
             )
+            self.assertTrue(out_mp4.is_file())
+            self.assertLess(out_mp4.stat().st_size, 4 * 1024 * 1024)
             info = ffprobe_json(out_mp4)
-            v = next(s for s in info["streams"] if s["codec_type"] == "video")
-            self.assertEqual((v["width"], v["height"], v["pix_fmt"]), (1080, 1920, "yuv420p"))
+            v_streams = [s for s in info["streams"] if s["codec_type"] == "video"]
+            a_streams = [s for s in info["streams"] if s["codec_type"] == "audio"]
+            self.assertEqual(len(v_streams), 1)
+            self.assertEqual(len(a_streams), 1)
+            v = v_streams[0]
+            self.assertEqual(v["codec_name"], "h264")
+            self.assertEqual((v["width"], v["height"]), (1080, 1920))
+            self.assertEqual(v["pix_fmt"], "yuv420p")
+            self.assertEqual(v["r_frame_rate"], "30/1")
+            self.assertEqual(a_streams[0]["codec_name"], "aac")
+            duration = float(info["format"]["duration"])
+            self.assertGreaterEqual(duration, 2.0)
+            self.assertLessEqual(duration, 5.0)
 
 
 class TestStaticSiteIntegrity(unittest.TestCase):
