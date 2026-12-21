@@ -48,34 +48,42 @@ class _FakeHTTPResponse:
 
 
 class TestThreadsQueueIntegrity(unittest.TestCase):
-    def test_queue_has_10_valid_editorial_posts(self) -> None:
+    def test_queue_has_10_valid_korean_photo_editorial_posts(self) -> None:
+        raw_queue = json.loads((REPO_ROOT / "content" / "threads_queue.json").read_text(encoding="utf-8"))
+        self.assertNotIn("airbnb.com", json.dumps(raw_queue, ensure_ascii=False))
+
         queue = threads_publish.load_queue()
         self.assertEqual(len(queue), 10)
 
         seen_ids = set()
-        seen_types = set()
-        cny_posts = 0
+        type_counts = {"CAROUSEL": 0, "IMAGE": 0, "TEXT": 0}
+        audience_counts: dict[str, int] = {}
+
         for post in queue:
             pid = post["id"]
             self.assertNotIn(pid, seen_ids, f"Duplicate post id: {pid}")
             seen_ids.add(pid)
+            self.assertEqual(post.get("language"), "ko", f"Post {pid} must target Korean (ko)")
 
             media_type, text, assets = threads_publish.validate_post(post, check_remote=False)
-            self.assertIn(media_type, ("TEXT", "IMAGE", "CAROUSEL"))
-            seen_types.add(media_type)
+            self.assertIn(media_type, ("IMAGE", "CAROUSEL"), f"Post {pid} must be photo-backed")
+            type_counts[media_type] += 1
+
+            audience = post.get("audience", "")
+            audience_counts[audience] = audience_counts.get(audience, 0) + 1
+
             self.assertLessEqual(
                 len(text),
                 threads_publish.MAX_TEXT_LENGTH,
                 f"Post {pid} exceeds 500 chars ({len(text)})",
             )
+            # Verify genuine Korean copy & no foreign tourist Airbnb links or spammy punctuation
             self.assertTrue(
-                "https://www.airbnb.com/sv/lumino-seoul" in text
-                or "https://latte-lover.github.io/lumino-seoul/" in text,
-                f"Post {pid} should include Airbnb or portfolio link",
+                any("\uac00" <= ch <= "\ud7a3" for ch in text),
+                f"Post {pid} must contain Korean Hangul text",
             )
-
-            if "2027" in text and "Feb 5–13" in text:
-                cny_posts += 1
+            self.assertNotIn("airbnb.com", text.lower())
+            self.assertNotIn("!!", text)
 
             # Zero video/reel fields or forbidden smoking photos
             self.assertNotIn("video_url", post)
@@ -83,9 +91,7 @@ class TestThreadsQueueIntegrity(unittest.TestCase):
             for forbidden in EXCLUDED_SUBSTRINGS:
                 self.assertNotIn(forbidden, text)
 
-            if media_type == "TEXT":
-                self.assertEqual(assets, [])
-            elif media_type == "IMAGE":
+            if media_type == "IMAGE":
                 self.assertEqual(len(assets), 1)
             elif media_type == "CAROUSEL":
                 self.assertGreaterEqual(len(assets), 2)
@@ -98,10 +104,13 @@ class TestThreadsQueueIntegrity(unittest.TestCase):
                 for forbidden in EXCLUDED_SUBSTRINGS:
                     self.assertNotIn(forbidden, asset["url"])
 
-        # Must be a balanced mix of TEXT, IMAGE, and CAROUSEL
-        self.assertEqual(seen_types, {"TEXT", "IMAGE", "CAROUSEL"})
-        # Two Chinese posts covering 2027 CNY Feb 5–13
-        self.assertEqual(cny_posts, 2)
+        # Exact visual format split: 6 CAROUSEL + 4 IMAGE, zero text-only posts
+        self.assertEqual(type_counts, {"CAROUSEL": 6, "IMAGE": 4, "TEXT": 0})
+        # Exact domestic audience split: 4 portrait, 4 indie brand lookbook, 2 community notes
+        self.assertEqual(
+            audience_counts,
+            {"kr_portrait": 4, "kr_brand_lookbook": 4, "kr_community": 2},
+        )
 
     def test_validation_rejects_overlong_text_and_disallowed_types(self) -> None:
         long_post = {"id": "too_long", "type": "TEXT", "text": "x" * 501}
@@ -479,9 +488,9 @@ class TestThreadsDuplicatePreventionAndCLI(unittest.TestCase):
 
         for extra_args in (
             ["--dry-run"],
-            ["--dry-run", "--post-id", "thr_03_camera_shy_english"],
-            ["--dry-run", "--post-id", "thr_04_golden_hour_light"],
-            ["--dry-run", "--post-id", "thr_07_cny2027_seongsu_zh_hans"],
+            ["--dry-run", "--post-id", "thr_04_digital_film_grading"],
+            ["--dry-run", "--post-id", "thr_05_brand_outdoor_lookbook"],
+            ["--dry-run", "--post-id", "thr_10_note_best_cut_moment"],
         ):
             proc = subprocess.run(
                 [sys.executable, str(REPO_ROOT / "scripts" / "threads_publish.py"), *extra_args],
