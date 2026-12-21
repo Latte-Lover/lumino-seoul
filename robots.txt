@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://latte-lover.github.io/lumino-seoul/sitemap.xml

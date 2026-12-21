@@ -1,0 +1,155 @@
+{
+  "brand": "Lumino Seoul",
+  "booking_url": "https://www.airbnb.com/sv/lumino-seoul",
+  "posts": [
+    {
+      "id": "post_01_seoul_alleys_reel",
+      "title": "Hidden Seoul Alleys — Cinematic Reel",
+      "theme": "Hidden Alleys",
+      "type": "reel",
+      "video_url": "https://latte-lover.github.io/lumino-seoul/assets/reels/seoul_alleys_sample.mp4",
+      "cover_url": "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01701.jpg",
+      "share_to_feed": true,
+      "caption": "Two streets away from the tourist crowds, Seoul turns quiet, warm, and cinematic.\n\nPhotographed on digital and hand-graded in custom film tones—with relaxed, fluent English direction every step of the way. 2–5 sneak-peek edits delivered within 24 hours.\n\nFlat-rate per group from ₩89,000 (Mini 30m) to ₩329,000 (Editorial 120m).\nBook your Seoul date on Airbnb: https://www.airbnb.com/sv/lumino-seoul\n\n#SeoulPhotographer #SeoulPortrait #SeoulSnap #VisitSeoul #FilmTones #SeoulTravel #LuminoSeoul"
+    },
+    {
+      "id": "post_02_winter_cafe_reel",
+      "title": "Winter Seoul Alley & Vintage Cafe Mix — Rhythm Reel",
+      "theme": "Winter Seoul & Cozy Cafe Mix",
+      "type": "reel",
+      "video_url": "https://latte-lover.github.io/lumino-seoul/assets/reels/winter_cafe_sample.mp4",
+      "cover_url": "https://latte-lover.github.io/lumino-seoul/assets/photos/juyi_DSC02460.jpg",
+      "share_to_feed": true,
+      "caption": "Cold Seoul wind outside, warm window light inside.\n\nOur 90-minute Signature Alley & Cafe Mix (₩229,000 flat rate per group) pairs brisk hidden-alley walks with cozy vintage cafes and tea rooms—so winter portraits feel effortless, not freezing.\n\nDigital film-toned grading + 2–5 sneak peeks within 24 hours.\nReserve on Airbnb: https://www.airbnb.com/sv/lumino-seoul\n\n#WinterInSeoul #SeoulCafe #SeoulPhotoshoot #SeoulPhotographer #KoreaTravel #LuminoSeoul"
+    },
+    {
+      "id": "post_03_hidden_alleys_carousel",
+      "title": "Hidden Red-Brick Alleys Beyond Tourist Crowds",
+      "theme": "Hidden Alleys",
+      "type": "carousel",
+      "media_urls": [
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01701.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC06185.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01103.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01713.jpg"
+      ],
+      "caption": "Skip the crowded palace courtyard queues. Quiet red-brick alleys, hillside horizons, and vintage Korean signage give your Seoul photos real atmosphere.\n\nEvery session is guided in fluent English and edited in warm digital film tones—with 2–5 sneak peeks waiting in your inbox within 24 hours.\n\nFlat-rate per group (zero per-person fees). Book directly on Airbnb:\nhttps://www.airbnb.com/sv/lumino-seoul\n\n#Seochon #Seongsu #SeoulAlley #SeoulPhotographer #SeoulPortraits #TravelKorea #LuminoSeoul"
+    },
+    {
+      "id": "post_04_camera_shy_english_coaching",
+      "title": "Camera-Shy Friendly English Direction",
+      "theme": "Camera-Shy English Coaching",
+      "type": "carousel",
+      "media_urls": [
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC05920.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/minyu_DSC02404.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01279.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/juyi_DSC02643.jpg"
+      ],
+      "caption": "\"I never know what to do with my hands on camera.\" — Almost every guest who walks into a Lumino Seoul session.\n\nNo stiff studio posing. We explore local streets in easy English, using natural walking cues, coffee stops, and candid in-between frames until you forget the camera is even there.\n\nSolo, couples, or friends—flat rate per group starting at ₩89,000.\nCheck dates on Airbnb: https://www.airbnb.com/sv/lumino-seoul\n\n#SeoulSoloTravel #CameraShy #EnglishSpeakingPhotographerSeoul #SeoulSnap #LuminoSeoul"
+    },
+    {
+      "id": "post_05_golden_hour_seoul",
+      "title": "Seoul Golden Hour Rim Light",
+      "theme": "Golden Hour",
+      "type": "carousel",
+      "media_urls": [
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC06079.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC05117.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC06185.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01701.jpg"
+      ],
+      "caption": "The 45-minute window before sunset in Seoul turns ordinary brick walls into warm cinema light.\n\nOur 60-minute Cinematic session (₩169,000 flat rate, up to 4 guests) is timed around the softest golden-hour pockets—captured on digital for crisp backlit focus and graded in signature film tones.\n\n2–5 sneak-peek edits in 24 hours. Reserve your golden hour slot:\nhttps://www.airbnb.com/sv/lumino-seoul\n\n#GoldenHourSeoul #SeoulPortraitPhotographer #FilmTonePhotography #VisitKorea #LuminoSeoul"
+    },
+    {
+      "id": "post_06_cny2027_seongsu_citywalk",
+      "title": "2027 Chinese New Year Seoul City Walk (Feb 5–13)",
+      "theme": "2027 Chinese New Year Seongsu City Walk",
+      "type": "carousel",
+      "media_urls": [
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC06185.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/juyi_DSC02460.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01103.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC05086.jpg"
+      ],
+      "caption": "2027 春节首尔 City Walk 约拍开放预约 (Feb 5–13, 2027) ✨\n\nPlanning Seoul for Lunar New Year? Pair Seongsu & Seochon red-brick alleys with warm vintage cafes—guided in clear, friendly English with digital film-toned edits and 2–5 sneak peeks within 24 hours.\n\n按组一口价无人数加价｜Mini ₩89,000起 · Signature 小巷+咖啡馆 ₩229,000。\nBook directly on Airbnb: https://www.airbnb.com/sv/lumino-seoul\n\n#首尔约拍 #2027春节首尔 #圣水洞 #西村 #SeoulCityWalk #SeoulPhotographer #LuminoSeoul"
+    },
+    {
+      "id": "post_07_solo_traveler_mini",
+      "title": "Solo Traveler ₩89,000 Mini Session",
+      "theme": "Solo Traveler ₩89,000 Mini",
+      "type": "carousel",
+      "media_urls": [
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/minyu_DSC02404.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01279.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC05117.jpg"
+      ],
+      "caption": "Traveling Seoul solo? You deserve better than arm's-length selfies.\n\nOur 30-minute Mini Session is ₩89,000 flat rate (up to 2 guests)—easy to fit between brunch and shopping, guided in fluent English, with bespoke digital film tones and 2–5 sneak peeks in 24 hours.\n\nBook your Mini walk on Airbnb: https://www.airbnb.com/sv/lumino-seoul\n\n#SoloInSeoul #SeoulSoloTrip #KoreaSoloTravel #SeoulMiniShoot #SeoulSnap #LuminoSeoul"
+    },
+    {
+      "id": "post_08_couple_friends_flat_rate",
+      "title": "Couples & Friends — One Flat Group Rate",
+      "theme": "Couple Flat Rate",
+      "type": "carousel",
+      "media_urls": [
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01713.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC06079.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC05920.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01701.jpg"
+      ],
+      "caption": "Zero per-person add-on surprises.\n\nWhether you're visiting Seoul as a couple or a group of friends, our 60-minute Cinematic Session is one flat rate of ₩169,000 for up to 4 guests—covering two contrasting neighborhood routes, relaxed English direction, and 2–5 next-day sneak peeks.\n\nReserve on Airbnb: https://www.airbnb.com/sv/lumino-seoul\n\n#SeoulCoupleShoot #SeoulFriendsTrip #SeoulPhotography #AirbnbServices #LuminoSeoul"
+    },
+    {
+      "id": "post_09_cozy_cafe_mix",
+      "title": "Cozy Vintage Cafe & Tea Room Mix",
+      "theme": "Cozy Cafe Mix",
+      "type": "carousel",
+      "media_urls": [
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/juyi_DSC02460.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/juyi_DSC02643.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC05086.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/yuna_DSC06452.jpg"
+      ],
+      "caption": "Rain, snow, or crisp winter air? Seoul's vintage cafes and quiet tea rooms turn weather into an aesthetic upgrade.\n\nIn our 90-minute Signature Alley & Cafe Mix (₩229,000 flat rate), we shoot brisk neighborhood frames outdoors and then warm up over coffee for calm, window-lit editorial portraits.\n\nBook via Airbnb: https://www.airbnb.com/sv/lumino-seoul\n\n#SeoulCafeHopping #WinterSeoul #SeoulIndoorPhotoshoot #EditorialPortrait #LuminoSeoul"
+    },
+    {
+      "id": "post_10_editorial_indoor_lookbook",
+      "title": "120-Minute Seoul Editorial Lookbook",
+      "theme": "Editorial Lookbook",
+      "type": "carousel",
+      "media_urls": [
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/chaeeun_DSC00004.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/yuna_DSC06452.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC05086.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/chaeeun_DSC00523.jpg"
+      ],
+      "caption": "Rich curtains, low ambient cinema glow, and unhurried editorial pacing.\n\nBecause every frame is captured on fast digital cameras and hand-graded into custom film tones (not fragile analog rolls), low-light interiors stay sharp, moody, and true to life.\n\n120-min Editorial Session: ₩329,000 flat rate per group, outfit change welcome, 2–5 sneak peeks in 24h.\nBook on Airbnb: https://www.airbnb.com/sv/lumino-seoul\n\n#SeoulEditorial #SeoulLookbook #DigitalFilmTones #SeoulPortrait #LuminoSeoul"
+    },
+    {
+      "id": "post_11_japanese_seoul_cafe_guide",
+      "title": "Japanese Travelers — Seoul Film-Toned Cafe & Alley Walk",
+      "theme": "Japanese Seoul Portrait Guide",
+      "type": "carousel",
+      "media_urls": [
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/juyi_DSC02460.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC06185.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01103.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/juyi_DSC02643.jpg"
+      ],
+      "caption": "ソウルの静かな赤レンガ路地と、光が差し込むヴィンテージカフェで残すフィルム調ポートレート。\n\nデジタル撮影＋オリジナルフィルム調レタッチで暗所もクリア。やさしい英語ガイド付き、グループ定額₩89,000〜、24時間以内に2〜5枚の先行カットをお届けします。\n\nAirbnbから予約: https://www.airbnb.com/sv/lumino-seoul\n\n#ソウル撮影 #韓国旅行 #ソウルスナップ #聖水カフェ #西村 #LuminoSeoul"
+    },
+    {
+      "id": "post_12_24h_sneak_peek_promise",
+      "title": "Why Guests Love 24-Hour Sneak-Peek Edits",
+      "theme": "24h Sneak-Peek Delivery",
+      "type": "carousel",
+      "media_urls": [
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01701.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC05117.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/hanna_DSC01279.jpg",
+        "https://latte-lover.github.io/lumino-seoul/assets/photos/okhap_DSC05920.jpg"
+      ],
+      "caption": "Why wait weeks after your flight home to see your Seoul portraits?\n\nWith every Lumino Seoul tier—Mini (₩89,000), Cinematic (₩169,000), Signature Alley & Cafe Mix (₩229,000), and Editorial (₩329,000)—you receive 2–5 finished film-toned sneak peeks within 24 hours so you can share your trip while you're still in Seoul.\n\nReserve your date directly on Airbnb:\nhttps://www.airbnb.com/sv/lumino-seoul\n\n#SeoulTrip #SeoulPhotographer #TravelPortraits #KoreaItinerary #LuminoSeoul"
+    }
+  ]
+}
